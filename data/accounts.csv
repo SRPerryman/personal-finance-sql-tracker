@@ -1,0 +1,11 @@
+account_id,user_id,account_type,balance
+1,1,Checking,3539.68
+2,1,Savings,7724.16
+3,2,Checking,837.6
+4,2,Savings,2536.17
+5,3,Checking,2669.31
+6,3,Savings,7476.55
+7,4,Savings,4663.27
+8,4,Savings,2246.12
+9,5,Checking,5184.82
+10,5,Checking,957.17
