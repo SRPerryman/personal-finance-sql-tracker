@@ -3,7 +3,7 @@
 ## Overview
 This project is a personal finance tracking system designed to demonstrate **relational database design, SQL querying, and data analysis** using realistic financial data.
 
-The system models how users manage multiple financial accounts (such as checking and savings), record transactions, and analyze spending behavior over time. All data is generated using a Python script and analyzed using SQL.
+The system models how users manage multiple financial accounts (such as checking and savings), record transactions, and analyze spending behavior over time. All data is generated using a Python script and analyzed using SQL. A Power BI dashboard provides a visual summary of the analytics.
 
 ---
 
@@ -11,6 +11,7 @@ The system models how users manage multiple financial accounts (such as checking
 - **Python** – realistic CSV data generation
 - **SQL (SQLite)** – relational modeling and analytics
 - **Navicat 17 Lite** – database management and query execution
+- **Power BI** – interactive visualizations
 - **Git & GitHub** – version control and project documentation
 
 ---
@@ -36,25 +37,13 @@ This design allows accurate aggregation of financial data across multiple accoun
   - Transactions
 - Support for multiple accounts per user
 - Expense transactions stored as negative values and income as positive values
+- Interactive Power BI dashboard displaying key analytics
 
 ---
 
 ## Analytical SQL Queries
 
-### 1. Spending by Category (Per User, Per Month)
-Aggregates expense transactions by category across all accounts owned by each user and groups the results by month.
-
-**SQL concepts demonstrated:**
-- Multi-table JOINs
-- Lookup tables and normalization
-- Date-based aggregation
-- Conditional filtering of expenses
-
-
-
----
-
-### 2. Monthly Income vs Expenses (Per User)
+### 1. Monthly Income vs Expenses (Per User)
 Calculates monthly income, expenses, and net cash flow for each user by aggregating transactions across all linked accounts.
 
 **SQL concepts demonstrated:**
@@ -62,6 +51,51 @@ Calculates monthly income, expenses, and net cash flow for each user by aggregat
 - Grouping by user and time period
 - Net cash flow calculations using signed transaction values
 
+---
+
+### 2. Top 10 Transactions (Per User)
+Displays the top 10 transactions (largest absolute amounts) per user, indicating whether each transaction is income or expense.
+
+**SQL concepts demonstrated:**
+- Multi-table JOINs
+- Conditional labeling (`CASE WHEN`)
+- Sorting and limiting results
+
+---
+
+### 3. Spending by Category (% of Total, Per User, Per Month)
+Breaks down user expenses by category for each month and calculates the percentage of total spending per category.
+
+**SQL concepts demonstrated:**
+- Window functions (`SUM() OVER(PARTITION BY ...)`)
+- Aggregation and grouping
+- Percentage calculations
+
+---
+
+### 4. Running Balance (Per User)
+Calculates the running account balance for each user over time, based on transaction amounts.
+
+**SQL concepts demonstrated:**
+- Window functions for cumulative sums
+- Date ordering for temporal analysis
+
+---
+
+### 5. Spending by Category (Total, Per User, Per Month)
+Aggregates total spending per category for each user and month.
+
+**SQL concepts demonstrated:**
+- Grouping and aggregation
+- Multi-table JOINs
+- Date-based filtering
+
+---
+
+## Dashboard Screenshot
+
+
+![Personal Finance Tracker Dashboard](images/Dashboard_main.png)
 
 ---
 
@@ -69,21 +103,14 @@ Calculates monthly income, expenses, and net cash flow for each user by aggregat
 1. Run `generate_csv.py` to generate sample CSV data.
 2. Import the generated CSV files into a SQLite database.
 3. Execute the provided SQL queries to analyze spending patterns and cash flow trends.
-4. (Optional) Modify queries to filter by specific users or months.
-
----
-
-## Planned Enhancements
-- SQL schema (`CREATE TABLE`) scripts
-- Database views for reusable analytics
-- Indexing and performance considerations
-- Optional dashboard or reporting integration (Power BI, Tableau, or Excel)
+4. Open the Power BI dashboard and use the slicers to filter by user or month.
+5. (Optional) Modify queries or visuals to explore additional insights.
 
 ---
 
 ## Status
-✅ Core schema and analytical queries implemented  
-🚧 Actively expanding features and documentation
+✅ Core schema, analytical queries, and Power BI dashboard implemented  
+✅ Project Complete
 
 ---
 
